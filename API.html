@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <div class="searchBox">
+        <input type="text" id="search">
+        <button class="searchBtn">Search</button>
+    </div>
+    <img src="#">
+
+    <script>
+        const img = document.querySelector("img")
+        const searchBtn = document.querySelector(".searchBtn")
+        const search = document.querySelector("#search")
+       
+        
+        searchBtn.addEventListener("click", () => {
+             const newSearch = search.value;
+            fetch(`https://api.giphy.com/v1/gifs/translate?api_key=TQlpU5V3MqCe78fyFCSpYLSQ6UAh93hW&s=${newSearch}`)
+             .then((response) => {
+                if (!response.ok){
+                    throw new Error (`HTTP error! status:${response.status}`)
+                }
+            return (response.json())
+        })
+
+        .then(function(response) {
+            img.src = response.data.images.original.url;
+        })
+        .catch((error) => {
+            console.error("Error fetching image:", error)
+        })
+        })
+
+        /*
+        const fetchBtn = document.querySelector(".fetchBtn")
+        const img = document.querySelector("img")
+
+        fetchBtn.addEventListener("click", () => {
+            fetch('https://api.giphy.com/v1/gifs/translate?api_key=TQlpU5V3MqCe78fyFCSpYLSQ6UAh93hW&s=cats')
+        .then(function(response)
+        {   
+            return (response.json())
+        })
+        .then(function(response) {
+            img.src = response.data.images.original.url;
+        });
+        })
+        */
+        
+    </script>
+    
+</body>
+</html>
